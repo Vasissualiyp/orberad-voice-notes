@@ -1,5 +1,7 @@
 # orberad-voice-notes
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Record dictations and lectures in the browser. They are transcribed in the background into notes
 that you can read, edit, play back and export as Markdown. A plugin for
 [Orberad](https://github.com/Vasissualiyp/orberad).
