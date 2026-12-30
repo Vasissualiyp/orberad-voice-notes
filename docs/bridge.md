@@ -17,7 +17,7 @@ stays "handed over".
 The Markdown:
 
     ---
-    source: actl-voice-notes
+    source: orberad-voice-notes
     note_id: 20301215-a1b2c3
     kind: lecture
     title: "The quick test lecture"

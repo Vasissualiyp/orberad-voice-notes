@@ -9,11 +9,11 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from actl_voice.testing import FakeStt
-from agentctl_core.testing import web
+from orberad.testing import web
+from orberad_voice.testing import FakeStt
 
-from actl_voice_notes import VoiceNotes
 from conftest import audio, nid
+from orberad_voice_notes import VoiceNotes
 
 BASE = "/api/x/voice-notes"
 NOTE = nid(1)
@@ -39,7 +39,7 @@ def serving(*, settings=None, stt=None, bridge=None, extra=(), **options):
     config = {"plugins": {"voice-notes": {"min_free_gb": 0, **(settings or {})}}}
     contributors = [FakeVoice(stt), VoiceNotes(), *extra]
     if bridge is not None:
-        from actl_command_bridge import Extension
+        from orberad_command_bridge import Extension
 
         config["plugins"] |= tomllib.loads(bridge.config_toml())["plugins"]
         contributors.append(Extension())
@@ -237,7 +237,7 @@ def test_export_and_audio(world):
     assert exported.headers["content-type"].startswith("text/markdown")
     assert exported.headers["content-disposition"] == f'attachment; filename="{NOTE}.md"'
     text = exported.body.decode()
-    assert text.startswith("---\nsource: actl-voice-notes\n") and "version: 0\n" in text
+    assert text.startswith("---\nsource: orberad-voice-notes\n") and "version: 0\n" in text
     played = world.http.get(f"{BASE}/notes/{NOTE}/audio/1")
     assert played.body == audio() and played.headers["content-type"] == "audio/webm"
     assert world.http.get(f"{BASE}/notes/{NOTE}/audio/2").status == 404
@@ -265,7 +265,7 @@ def test_viewer_and_csrf(world):
 
 
 def test_segment_rate_limit():
-    from agentctl_core.kernel.clock import FakeClock
+    from orberad.kernel.clock import FakeClock
 
     with serving(clock=FakeClock()) as world:
         create(world.http)

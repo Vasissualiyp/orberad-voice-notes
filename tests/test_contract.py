@@ -10,21 +10,21 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins, web
-from agentctl_core.web.bodies import BodyReader
-from agentctl_core.web.http import HttpError
+from orberad.testing import plugins, web
+from orberad.web.bodies import BodyReader
+from orberad.web.http import HttpError
 
-from actl_voice_notes import STATIC, VoiceNotes
-from actl_voice_notes.limits import from_settings
-from actl_voice_notes.store import Store
 from conftest import BRIDGE, NO_BRIDGE, ROOT, VOICE, make, nid
+from orberad_voice_notes import STATIC, VoiceNotes
+from orberad_voice_notes.limits import from_settings
+from orberad_voice_notes.store import Store
 
 TREES = [VOICE, ROOT]
 WITH_BRIDGE = [VOICE, ROOT, *([BRIDGE] if BRIDGE else [])]
 
 
 def home(trees=TREES) -> Path:
-    return plugins.home_with(trees, Path(os.environ["ACTL_HOME"]))
+    return plugins.home_with(trees, Path(os.environ["ORBERAD_HOME"]))
 
 
 def test_boots_with_voice():
@@ -66,7 +66,7 @@ def test_the_asset_entry_exists():
 
 @pytest.mark.parametrize("args", [(), ("--fixture",)], ids=["real", "fixture"])
 def test_only_the_config_file_turns_on_automatic_handoff(args):
-    with web.ServerProcess(*args, env={"ACTL_HOME": str(home())}) as server:
+    with web.ServerProcess(*args, env={"ORBERAD_HOME": str(home())}) as server:
         session = web.pair(server.url, server.pair_link)
         body = {"owner": "voice-notes", "values": {"auto_handoff": True}}
         refused = session.post("/api/settings", body)
@@ -78,15 +78,15 @@ def test_only_the_config_file_turns_on_automatic_handoff(args):
         assert state["auto_handoff"] is False and state["handoff"] == "off"
 
 
-def actl(*args: str) -> subprocess.CompletedProcess[str]:
+def orberad(*args: str) -> subprocess.CompletedProcess[str]:
     """The real command line, as a person runs it (the tests may run inside an agent)."""
     command = [sys.executable, "-P", "-c", web.PERSON, "voice-notes", *args]
     return subprocess.run(command, capture_output=True, text=True, timeout=60, check=False)
 
 
 def stored_note() -> None:
-    root = Path(os.environ["ACTL_HOME"]) / "state" / "plugins" / "voice-notes" / "notes"
-    from agentctl_core.kernel.clock import SystemClock
+    root = Path(os.environ["ORBERAD_HOME"]) / "state" / "plugins" / "voice-notes" / "notes"
+    from orberad.kernel.clock import SystemClock
 
     make(Store(root, clock=SystemClock(), limits=from_settings({"min_free_gb": 0}, 10**6)))
 
@@ -94,23 +94,23 @@ def stored_note() -> None:
 def test_the_command_line():
     home()
     stored_note()
-    listed = actl("ls", "--json")
+    listed = orberad("ls", "--json")
     assert listed.returncode == 0, listed.stderr
     assert [n["id"] for n in json.loads(listed.stdout)["notes"]] == [nid(1)]
-    refused = actl("handoff", nid(1))
+    refused = orberad("handoff", nid(1))
     assert refused.returncode == 3 and "off" in refused.stderr
 
 
 def test_the_command_line_hands_over_through_the_bridge(tmp_path):
     if BRIDGE is None:
         pytest.skip(NO_BRIDGE)
-    from actl_command_bridge.testing import FakeBridge
+    from orberad_command_bridge.testing import FakeBridge
 
     bridge = FakeBridge(tmp_path / "fake-bridge")
     bridge.area("notes", "fake_notes_area")
     bridge.write_config(home(WITH_BRIDGE))
     stored_note()
-    done = actl("handoff", nid(1), "--json")
+    done = orberad("handoff", nid(1), "--json")
     assert done.returncode == 0, done.stderr
     assert json.loads(done.stdout)["state"] == "handed-off"
     assert [c["verb"] for c in bridge.calls()][-1] == "notes.ingest"

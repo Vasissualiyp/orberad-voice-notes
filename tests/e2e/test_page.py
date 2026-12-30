@@ -6,9 +6,9 @@ import re
 from pathlib import Path
 
 import pytest
-from agentctl_core.auth.pairing import Pairing
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.web.cmd import new_pairing
+from orberad.auth.pairing import Pairing
+from orberad.kernel.paths import Paths
+from orberad.web.cmd import new_pairing
 from playwright.sync_api import expect
 
 pytestmark = pytest.mark.e2e
@@ -75,7 +75,7 @@ def test_filters_and_footer_without_an_assistant(notes):
         expect(n.page.get_by_test_id("notes-empty")).to_have_text("No notes match this filter.")
         n.page.get_by_test_id("notes-filter-ready").click()
         expect(n.rows).to_have_count(1)
-        expect(n.page.get_by_test_id("notes-where")).to_contain_text("computer that runs agentctl")
+        expect(n.page.get_by_test_id("notes-where")).to_contain_text("computer that runs Orberad")
         expect(n.page.get_by_test_id("notes-storage")).to_contain_text(
             "audio kept on this server for 30 days"
         )
@@ -117,7 +117,7 @@ def test_insecure_page_disables_record(notes):
 
 def test_viewer_sees_no_notes(notes):
     with notes(check=False) as n:
-        paths = Paths.from_env({"ACTL_HOME": str(n.home)})
+        paths = Paths.from_env({"ORBERAD_HOME": str(n.home)})
         base = n.server.url.rstrip("/")
         answer = new_pairing(Pairing(paths), base, name="", role="viewer")["link"]
         context = n.page.context.browser.new_context()

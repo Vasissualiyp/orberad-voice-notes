@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeBrowser, fakeIndexedDb, fakeSdk, mic, until, wakes } from './fakes.mjs';
-import { Q, R } from '../../src/actl_voice_notes/static/services/state.js';
+import { Q, R } from '../../src/orberad_voice_notes/static/services/state.js';
 import {
   init,
   pause,
@@ -12,7 +12,7 @@ import {
   resumePaused,
   stop,
   toggle,
-} from '../../src/actl_voice_notes/static/services/controls.js';
+} from '../../src/orberad_voice_notes/static/services/controls.js';
 
 fakeBrowser();
 const OLD = '20301214-000001';

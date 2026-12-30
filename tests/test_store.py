@@ -5,9 +5,9 @@ import stat
 
 import pytest
 
-from actl_voice_notes import ids, rows
-from actl_voice_notes.store import NoteError, Store
 from conftest import audio, limits, make, nid
+from orberad_voice_notes import ids, rows
+from orberad_voice_notes.store import NoteError, Store
 
 
 def refused(code, call, *args, **kwargs):

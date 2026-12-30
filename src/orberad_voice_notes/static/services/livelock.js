@@ -3,7 +3,7 @@
 // finish a note only when nobody holds its lock, so it never finishes a note that is still being
 // recorded, which would refuse that tab's later parts.
 
-const name = (id) => `actl.x.voice-notes.take.${id}`;
+const name = (id) => `orberad.x.voice-notes.take.${id}`;
 const locks = () => globalThis.navigator?.locks;
 let held = null; // {id, release}
 

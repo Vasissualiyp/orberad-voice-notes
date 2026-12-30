@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 import pytest
-from actl_voice.testing import silence_wav
+from orberad_voice.testing import silence_wav
 from playwright.sync_api import expect
 
 from .conftest import SPOKEN

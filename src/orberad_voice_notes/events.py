@@ -6,7 +6,7 @@ import threading
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.kernel.types import Event
+from orberad.kernel.types import Event
 
 NAME = "voice-notes.changed"
 

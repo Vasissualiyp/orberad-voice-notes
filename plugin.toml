@@ -29,11 +29,11 @@ network = [
 files = [
   "writes recordings, transcripts and note records under <state>/plugins/voice-notes/ (only you can read them)",
   "reads free disk space of that directory",
-  "writes the file named by `actl voice-notes export -o FILE`",
+  "writes the file named by `orberad voice-notes export -o FILE`",
 ]
 programs = [
   "none directly; the command-bridge plugin runs the assistant program when a note is handed over",
 ]
 
 [entry]
-python = "actl_voice_notes:contributor"
+python = "orberad_voice_notes:contributor"

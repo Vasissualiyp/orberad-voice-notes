@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel import text
+from orberad.kernel import text
 
 GB = 1_000_000_000
 MAX_NAME = 200
@@ -57,7 +57,7 @@ def check_space(
     *,
     disk_usage: Callable[[Path], Any] = shutil.disk_usage,
 ) -> None:
-    from actl_voice_notes.store import NoteError
+    from orberad_voice_notes.store import NoteError
 
     full = used + adding > limits.max_bytes_total
     if full or disk_usage(existing(store_root)).free - adding < limits.min_free_bytes:

@@ -6,7 +6,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     RateCategory,
@@ -15,11 +15,11 @@ from agentctl_core.kernel.contrib import (
     Worker,
 )
 
-from actl_voice_notes import events, limits, routes
-from actl_voice_notes.handoff import Handoff
-from actl_voice_notes.schema import SCHEMA
-from actl_voice_notes.store import Store
-from actl_voice_notes.worker import TranscribeWorker
+from orberad_voice_notes import events, limits, routes
+from orberad_voice_notes.handoff import Handoff
+from orberad_voice_notes.schema import SCHEMA
+from orberad_voice_notes.store import Store
+from orberad_voice_notes.worker import TranscribeWorker
 
 RATES = {routes.RATE: 60, routes.RATE_SEGMENT: 120}
 STATIC = Path(__file__).resolve().parent / "static"
@@ -69,7 +69,7 @@ class VoiceNotes:
             CliCommand(
                 "voice-notes",
                 "voice notes of this machine",
-                "actl_voice_notes.cli:COMMAND",
+                "orberad_voice_notes.cli:COMMAND",
                 inside_agent="refuse",
             ),
         )

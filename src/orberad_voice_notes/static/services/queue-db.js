@@ -1,10 +1,10 @@
-// The durable upload queue: IndexedDB (database actl.x.voice-notes), or memory when the browser
+// The durable upload queue: IndexedDB (database orberad.x.voice-notes), or memory when the browser
 // refuses it. Every segment is written here before it is uploaded.
 
 import { toast } from '../host.js';
 import { Q, R, paint } from './state.js';
 
-const DB_NAME = 'actl.x.voice-notes',
+const DB_NAME = 'orberad.x.voice-notes',
   DB_VERSION = 1;
 let DB = null,
   MEM_ONLY = false;

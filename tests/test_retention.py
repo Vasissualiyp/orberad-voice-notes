@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_voice_notes.retention import DAY, done, gc
 from conftest import make, nid
+from orberad_voice_notes.retention import DAY, done, gc
 
 QUEUED = [{"state": "queued"}]
 

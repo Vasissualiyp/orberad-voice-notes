@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 
-from actl_voice_notes import markdown
 from conftest import make, nid
+from orberad_voice_notes import markdown
 
 
 def parse(document: str) -> tuple[dict, str]:
@@ -28,7 +28,7 @@ def test_front_matter_round_trips(store):
     document = markdown.raw(note, "one\n\ntwo", 2)
     head, body = parse(document)
     assert head == {
-        "source": "actl-voice-notes",
+        "source": "orberad-voice-notes",
         "note_id": nid(1),
         "kind": "dictation",
         "title": title,

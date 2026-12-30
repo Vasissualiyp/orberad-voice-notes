@@ -22,7 +22,7 @@ def test_record_and_transcribe_on_a_real_server(notes):
 def test_hand_over_on_a_real_server(notes, tmp_path):
     if BRIDGE is None:
         pytest.skip(NO_BRIDGE)
-    from actl_command_bridge.testing import FakeBridge
+    from orberad_command_bridge.testing import FakeBridge
 
     bridge = FakeBridge(tmp_path / "fake-bridge")
     bridge.area("notes", "fake_notes_area")

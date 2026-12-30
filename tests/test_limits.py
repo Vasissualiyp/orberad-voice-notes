@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_voice_notes.limits import check_space, from_settings
-from actl_voice_notes.store import NoteError
 from conftest import limits
+from orberad_voice_notes.limits import check_space, from_settings
+from orberad_voice_notes.store import NoteError
 
 
 def test_from_settings():

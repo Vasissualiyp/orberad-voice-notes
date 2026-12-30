@@ -5,13 +5,13 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from agentctl_core.web.routes.contrib import ApiRoutes
-from agentctl_core.web.sse import Hub
+from orberad.web.routes.contrib import ApiRoutes
+from orberad.web.sse import Hub
 
 from conftest import audio
 from test_routes import BASE, NOTE, act, create, serving, upload
 
-SRC = Path(__file__).resolve().parents[1] / "src" / "actl_voice_notes"
+SRC = Path(__file__).resolve().parents[1] / "src" / "orberad_voice_notes"
 TITLE, TEXT, MARK = "a private heading", "a private remark", "private-audio-mark"
 
 
@@ -39,7 +39,7 @@ def next_frame(stream) -> str:
 
 def test_nothing_private_leaves_the_store(caplog):
     caplog.set_level(logging.DEBUG)
-    logger = logging.getLogger("actl")
+    logger = logging.getLogger("orberad")
     before = logger.level
     logger.addHandler(caplog.handler)
     logger.setLevel(logging.DEBUG)

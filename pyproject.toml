@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-voice-notes"
+name = "orberad-voice-notes"
 version = "0.1.0"
 description = "Record voice notes and lectures in the browser and keep them as text."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_voice_notes"]
+packages = ["src/orberad_voice_notes"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-timeout>=2.3", "playwright==1.64.0", "ruff==0.17.4"]

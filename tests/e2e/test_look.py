@@ -6,13 +6,13 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.kernel.clock import SystemClock
-from agentctl_core.testing import browser
+from orberad.kernel.clock import SystemClock
+from orberad.testing import browser
 from playwright.sync_api import expect
 
-from actl_voice_notes.limits import from_settings
-from actl_voice_notes.store import Store
 from conftest import BRIDGE, NO_BRIDGE, ROOT, make, nid
+from orberad_voice_notes.limits import from_settings
+from orberad_voice_notes.store import Store
 
 from . import conftest as e2e
 
@@ -129,7 +129,7 @@ def test_the_list_and_a_note(notes, seeded, size, theme):
 def test_handoff_and_errors(notes, speech, tmp_path, size, theme):
     if BRIDGE is None:
         pytest.skip(NO_BRIDGE)
-    from actl_command_bridge.testing import FakeBridge
+    from orberad_command_bridge.testing import FakeBridge
 
     tag = f"{size}-{theme}"
     bridge = FakeBridge(tmp_path / "fake-bridge")

@@ -5,9 +5,9 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any, Literal
 
-from agentctl_core.kernel.clock import Clock
+from orberad.kernel.clock import Clock
 
-from actl_voice_notes import markdown
+from orberad_voice_notes import markdown
 
 State = Literal["off", "unconfigured", "unsupported", "on"]
 #: The bridge's `context_source`, the same in every call.

@@ -15,14 +15,14 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel import text as texts
-from agentctl_core.kernel.clock import Clock, iso, parse
-from agentctl_core.kernel.errors import StoreError
-from agentctl_core.kernel.store import JsonStore, ensure_dir
+from orberad.kernel import text as texts
+from orberad.kernel.clock import Clock, iso, parse
+from orberad.kernel.errors import StoreError
+from orberad.kernel.store import JsonStore, ensure_dir
 
-from actl_voice_notes import audio, ids, rows
-from actl_voice_notes.limits import Limits, check_space, clean_meta
-from actl_voice_notes.rows import derive, takes_segments
+from orberad_voice_notes import audio, ids, rows
+from orberad_voice_notes.limits import Limits, check_space, clean_meta
+from orberad_voice_notes.rows import derive, takes_segments
 
 KINDS = ("dictation", "lecture")
 MAX_SEGMENTS = 400
@@ -385,12 +385,12 @@ class Store:
 
     def sweep_parts(self, older_s: float = 3600) -> int:
         """Remove what interrupted writes and deletes left behind."""
-        from actl_voice_notes import retention
+        from orberad_voice_notes import retention
 
         return retention.sweep_parts(self, older_s)
 
     def abandoned(self, after_s: float = 86400) -> tuple[list[str], list[str]]:
         """Finish (with segments) or delete (without) notes nobody finished for `after_s`."""
-        from actl_voice_notes import retention
+        from orberad_voice_notes import retention
 
         return retention.abandoned(self, after_s)

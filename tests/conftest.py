@@ -18,14 +18,15 @@ def _checkout(variable: str, name: str) -> Path | None:
     return path if (path / "src").is_dir() else None
 
 
-VOICE = _checkout("ACTL_VOICE", "actl-voice")
-BRIDGE = _checkout("ACTL_BRIDGE", "actl-command-bridge")
+VOICE = _checkout("ORBERAD_VOICE", "orberad-voice")
+BRIDGE = _checkout("ORBERAD_BRIDGE", "orberad-command-bridge")
 NO_VOICE = (
-    "These tests need the voice plugin: clone actl-voice beside this clone, or set ACTL_VOICE."
+    "These tests need the voice plugin: clone orberad-voice beside this clone, or set "
+    "ORBERAD_VOICE."
 )
 NO_BRIDGE = (
-    "Handoff tests need the command-bridge plugin: clone actl-command-bridge beside this clone, "
-    "or set ACTL_BRIDGE."
+    "Handoff tests need the command-bridge plugin: clone orberad-command-bridge beside this clone, "
+    "or set ORBERAD_BRIDGE."
 )
 if VOICE is None:
     raise pytest.UsageError(NO_VOICE)
@@ -37,12 +38,12 @@ os.environ["PYTHONPATH"] = os.pathsep.join(SOURCES)
 # the isolation gives each test a HOME of its own; the browsers live under the real one
 os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(Path.home() / ".cache" / "ms-playwright"))
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
-from agentctl_core.kernel.clock import FakeClock  # noqa: E402 - the path is set above
+from orberad.kernel.clock import FakeClock  # noqa: E402 - the path is set above
 
-from actl_voice_notes.limits import Limits  # noqa: E402 - the path is set above
-from actl_voice_notes.store import Store  # noqa: E402 - the path is set above
+from orberad_voice_notes.limits import Limits  # noqa: E402 - the path is set above
+from orberad_voice_notes.store import Store  # noqa: E402 - the path is set above
 
 
 @pytest.fixture

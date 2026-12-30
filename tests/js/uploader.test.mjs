@@ -1,9 +1,9 @@
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { emit, fakeBrowser, fakeSdk, refusal, until } from './fakes.mjs';
-import { Q, R } from '../../src/actl_voice_notes/static/services/state.js';
-import * as db from '../../src/actl_voice_notes/static/services/queue-db.js';
-import { pump } from '../../src/actl_voice_notes/static/services/upload.js';
+import { Q, R } from '../../src/orberad_voice_notes/static/services/state.js';
+import * as db from '../../src/orberad_voice_notes/static/services/queue-db.js';
+import { pump } from '../../src/orberad_voice_notes/static/services/upload.js';
 
 fakeBrowser();
 const BASE = '/api/x/voice-notes';

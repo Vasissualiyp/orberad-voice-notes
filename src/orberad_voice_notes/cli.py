@@ -1,4 +1,4 @@
-"""`actl voice-notes`: the notes stored on this machine."""
+"""`orberad voice-notes`: the notes stored on this machine."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ import sys
 from collections.abc import Mapping
 from typing import Any, TextIO
 
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.store import JsonStore
 
-from actl_voice_notes import limits, markdown, retention, rows
-from actl_voice_notes.store import DONE_STATES, NoteError, Store
+from orberad_voice_notes import limits, markdown, retention, rows
+from orberad_voice_notes.store import DONE_STATES, NoteError, Store
 
 SEG_MAX_BYTES = 8_000_000  # the command line never uploads; the server takes voice's limit
 UNITS = {"s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}
@@ -58,7 +58,7 @@ def _store(booted: Any) -> Store:
 
 def _handoff(booted: Any) -> tuple[Any, Any]:
     """(the handoff module, an adapter for this process)."""
-    module = importlib.import_module("actl_voice_notes.handoff")
+    module = importlib.import_module("orberad_voice_notes.handoff")
     client = booted.services.get("command-bridge.client", ">=1,<2")
     return module, module.Handoff(client, clock=booted.clock)
 

@@ -11,17 +11,17 @@ from conftest import BRIDGE, NO_BRIDGE
 if BRIDGE is None:
     pytest.skip(NO_BRIDGE, allow_module_level=True)
 
-from actl_voice.testing import FakeStt
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.store import JsonStore
+from orberad_voice.testing import FakeStt
 
 import fake_notes_area
-from actl_voice_notes.handoff import Handoff, HandoffError, deliver
-from actl_voice_notes.routes import Runtime
-from actl_voice_notes.worker import TranscribeWorker
 from conftest import make, nid
+from orberad_voice_notes.handoff import Handoff, HandoffError, deliver
+from orberad_voice_notes.routes import Runtime
+from orberad_voice_notes.worker import TranscribeWorker
 from test_routes import BASE, act, record, serving
 
-pytest_plugins = ["actl_command_bridge.testing.pytest_plugin"]
+pytest_plugins = ["orberad_command_bridge.testing.pytest_plugin"]
 
 
 @pytest.fixture
@@ -67,7 +67,7 @@ def state_of(world, number=1):
 
 def test_states(fake_bridge, clock):
     assert Handoff(None, clock=clock).state() == "off"
-    from actl_command_bridge.settings import BridgeConfig
+    from orberad_command_bridge.settings import BridgeConfig
 
     client = fake_bridge.client()
     assert Handoff(client, clock=clock).state() == "unsupported"
@@ -94,7 +94,7 @@ def test_ingest_sends_markdown_and_keeps_the_version(world):
     assert note["handoff"]["version"] == 1 and len(note["handoff"]["sha"]) == 64
     call = sent(world.bridge)[0]
     params = call["request"]["params"]
-    assert params["markdown"].startswith("---\nsource: actl-voice-notes\n")
+    assert params["markdown"].startswith("---\nsource: orberad-voice-notes\n")
     assert "the quick test sentence" in params["markdown"] and params["version"] == 1
     assert call["argv_extra"] == [] and call["request"]["write"] is True
     again = deliver(world.store, world.handoff, nid(1), now=True)

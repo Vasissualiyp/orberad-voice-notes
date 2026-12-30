@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as L from '../../src/actl_voice_notes/static/logic/noteslogic.js';
+import * as L from '../../src/orberad_voice_notes/static/logic/noteslogic.js';
 
 test('new id has the date and 6 hex', () => {
   assert.equal(L.newId(new Date(2026, 11, 15, 10, 2), 'a1b2c3'), '20261215-a1b2c3');

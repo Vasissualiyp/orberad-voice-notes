@@ -6,12 +6,12 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.kernel.contrib import Policy, Route
-from agentctl_core.web.http import HttpError, Request, Response
+from orberad.kernel.contrib import Policy, Route
+from orberad.web.http import HttpError, Request, Response
 
-from actl_voice_notes import audio
-from actl_voice_notes.handoff import HandoffError, deliver
-from actl_voice_notes.routes import (
+from orberad_voice_notes import audio
+from orberad_voice_notes.handoff import HandoffError, deliver
+from orberad_voice_notes.routes import (
     BASE,
     MAX_SEGMENT_BODY,
     RATE,
@@ -22,8 +22,8 @@ from actl_voice_notes.routes import (
     confirmed,
     note_answer,
 )
-from actl_voice_notes.rows import takes_segments
-from actl_voice_notes.store import MAX_SEGMENTS, NoteError
+from orberad_voice_notes.rows import takes_segments
+from orberad_voice_notes.store import MAX_SEGMENTS, NoteError
 
 MAX_MS = 600_000
 MAX_MIME = 80

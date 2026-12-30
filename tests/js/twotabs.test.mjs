@@ -4,18 +4,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeBrowser, fakeIndexedDb, fakeLocks, fakeSdk, mic, until } from './fakes.mjs';
-import { R } from '../../src/actl_voice_notes/static/services/state.js';
+import { R } from '../../src/orberad_voice_notes/static/services/state.js';
 import {
   finishInterrupted,
   init,
   stop,
   toggle,
-} from '../../src/actl_voice_notes/static/services/controls.js';
+} from '../../src/orberad_voice_notes/static/services/controls.js';
 
 fakeBrowser();
 const locks = fakeLocks();
 const ID = '20301214-000002';
-const lock = (id) => `actl.x.voice-notes.take.${id}`;
+const lock = (id) => `orberad.x.voice-notes.take.${id}`;
 const data = fakeIndexedDb();
 data.meta.set('active', { key: 'active', id: ID, n: 2, t0: Date.now() });
 const { calls, toasts } = fakeSdk();

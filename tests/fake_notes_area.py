@@ -30,7 +30,7 @@ def mark(state_dir: Path, nid: str, state: str, error: str | None = None) -> Non
 
 
 def handle(verb: str, request: dict, upload: bytes | None) -> dict:
-    state_dir = Path(os.environ["ACTL_FAKE_BRIDGE_STATE"])
+    state_dir = Path(os.environ["ORBERAD_FAKE_BRIDGE_STATE"])
     notes, params = load(state_dir), request["params"]
     if verb == "ingest":
         nid, sha = params["id"], hashlib.sha256(params["markdown"].encode()).hexdigest()

@@ -15,8 +15,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from actl_voice.testing import FakeSpeechServer, silence_wav, tone_wav
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
+from orberad_voice.testing import FakeSpeechServer, silence_wav, tone_wav
 from playwright.sync_api import expect, sync_playwright
 
 from conftest import BRIDGE, ROOT, VOICE
@@ -131,7 +131,7 @@ def speech() -> Iterator[FakeSpeechServer]:
 
 
 def configure(home: Path, speech: FakeSpeechServer, *, stt: bool, bridge: Any) -> Path:
-    """An ACTL_HOME that loads voice, this plugin and (with `bridge`) command-bridge."""
+    """An ORBERAD_HOME that loads voice, this plugin and (with `bridge`) command-bridge."""
     trees = [VOICE, ROOT, *([BRIDGE] if bridge else [])]
     plugins.home_with(trees, home)
     config = home / "config"
@@ -164,12 +164,12 @@ def notes(tmp_path: Path, speech: FakeSpeechServer) -> Iterator[Callable[..., An
     ) -> Iterator[Notes]:
         nonlocal runs
         runs += 1
-        home = configure(tmp_path / f"actl{runs}", speech, stt=stt, bridge=bridge)
+        home = configure(tmp_path / f"orberad{runs}", speech, stt=stt, bridge=bridge)
         heard = tmp_path / f"heard{runs}.wav"
         heard.write_bytes(wav or speech_wav())
         args = ("--fixture", "--seed", "0") if fixture else ()
         with (
-            web.ServerProcess(*args, env={"ACTL_HOME": str(home)}) as server,
+            web.ServerProcess(*args, env={"ORBERAD_HOME": str(home)}) as server,
             sync_playwright() as p,
         ):
             chromium = p.chromium.launch(

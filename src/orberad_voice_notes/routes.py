@@ -10,17 +10,17 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from agentctl_core.kernel.clock import Clock
-from agentctl_core.kernel.contrib import Policy, Route
-from agentctl_core.web.http import HttpError, Request, Response
+from orberad.kernel.clock import Clock
+from orberad.kernel.contrib import Policy, Route
+from orberad.web.http import HttpError, Request, Response
 
-from actl_voice_notes import limits, markdown, rows, schema
-from actl_voice_notes.store import NoteError
+from orberad_voice_notes import limits, markdown, rows, schema
+from orberad_voice_notes.store import NoteError
 
 if TYPE_CHECKING:
-    from actl_voice_notes.handoff import Handoff
-    from actl_voice_notes.store import Store
-    from actl_voice_notes.worker import TranscribeWorker
+    from orberad_voice_notes.handoff import Handoff
+    from orberad_voice_notes.store import Store
+    from orberad_voice_notes.worker import TranscribeWorker
 
 BASE = "/api/x/voice-notes"
 MAX_NOTE_S = 4 * 3600
@@ -203,7 +203,7 @@ def _retry(runtime: Runtime) -> Callable[[Request], Any]:
 
 
 def build(runtime: Runtime) -> list[Route]:
-    from actl_voice_notes import routes_notes
+    from orberad_voice_notes import routes_notes
 
     def read(path: str, make: Callable, doc: str, rate: str | None = None) -> Route:
         handler = answer_errors(make(runtime))

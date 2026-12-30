@@ -1,10 +1,10 @@
-// Self-contained: the two packages come from the core checkout named by ACTL_CORE.
+// Self-contained: the two packages come from the core checkout named by ORBERAD_CORE.
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const core = process.env.ACTL_CORE;
-if (!core) throw new Error('set ACTL_CORE to a checkout of agentctl-core with node_modules');
+const core = process.env.ORBERAD_CORE;
+if (!core) throw new Error('set ORBERAD_CORE to a checkout of orberad with node_modules');
 const req = createRequire(path.join(core, 'package.json'));
 const load = async (name) => (await import(pathToFileURL(req.resolve(name)))).default;
 const js = await load('@eslint/js');

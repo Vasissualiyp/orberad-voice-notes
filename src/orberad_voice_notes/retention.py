@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import shutil
 
-from agentctl_core.kernel.clock import parse
+from orberad.kernel.clock import parse
 
-from actl_voice_notes import ids
-from actl_voice_notes.store import NoteError, Store
+from orberad_voice_notes import ids
+from orberad_voice_notes.store import NoteError, Store
 
 DAY = 86400
 

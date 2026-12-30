@@ -6,11 +6,11 @@ import logging
 import threading
 from typing import Any
 
-from agentctl_core.kernel.clock import iso, parse
+from orberad.kernel.clock import iso, parse
 
-from actl_voice_notes import retention, schema
-from actl_voice_notes.handoff import RETRY_S, TRY_LATER, HandoffError, deliver
-from actl_voice_notes.store import NoteError
+from orberad_voice_notes import retention, schema
+from orberad_voice_notes.handoff import RETRY_S, TRY_LATER, HandoffError, deliver
+from orberad_voice_notes.store import NoteError
 
 TRANSIENT = {"busy", "down", "unreachable", "timeout", "bad_answer"}
 #: Faults of the account or the configuration, not of a recording: all transcription pauses.
@@ -24,7 +24,7 @@ GC_S = 86400
 POLL_S = 30 * 60
 AUTO_PER_PASS = 5
 POLL_IDS = 200
-_log = logging.getLogger("actl.voice-notes")
+_log = logging.getLogger("orberad.voice-notes")
 
 
 class TranscribeWorker:
@@ -57,7 +57,7 @@ class TranscribeWorker:
         return self._transcribe(nid, seg)
 
     def _transcribe(self, nid: str, seg: dict[str, Any]) -> str:
-        from actl_voice.errors import VoiceError  # the plugin must import without voice
+        from orberad_voice.errors import VoiceError  # the plugin must import without voice
 
         runtime = self._runtime
         try:

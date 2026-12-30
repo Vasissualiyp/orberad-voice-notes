@@ -6,13 +6,13 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-from actl_voice.testing import FakeStt
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.store import JsonStore
+from orberad_voice.testing import FakeStt
 
-from actl_voice_notes.handoff import Handoff
-from actl_voice_notes.routes import Runtime
-from actl_voice_notes.worker import TranscribeWorker
 from conftest import audio, make, nid
+from orberad_voice_notes.handoff import Handoff
+from orberad_voice_notes.routes import Runtime
+from orberad_voice_notes.worker import TranscribeWorker
 
 
 @pytest.fixture

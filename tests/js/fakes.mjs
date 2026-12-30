@@ -1,7 +1,7 @@
 // The browser as far as the recorder and the queue touch it: events, a microphone, MediaRecorder,
 // an AudioContext whose level a test sets, a small IndexedDB and the SDK.
 
-import { setHost } from '../../src/actl_voice_notes/static/host.js';
+import { setHost } from '../../src/orberad_voice_notes/static/host.js';
 
 export const mic = { level: 0.2, streams: [], recorders: [] };
 export const wakes = [];

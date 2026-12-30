@@ -1,8 +1,8 @@
-# actl-voice-notes
+# orberad-voice-notes
 
 Record dictations and lectures in the browser. They are transcribed in the background into notes
 that you can read, edit, play back and export as Markdown. A plugin for
-[agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+[Orberad](https://github.com/Vasissualiyp/orberad).
 
 <img src="docs/screenshots/note.png" width="640" alt="A note: its title, kind and transcript with the buttons Edit, Copy, Export Markdown, Retranscribe, Delete and Play">
 
@@ -28,25 +28,25 @@ that you can read, edit, play back and export as Markdown. A plugin for
 
 ## What you need
 
-- [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) with plugin interface 1.12 or newer (below 2).
-- **Required:** the plugin [actl-voice](https://github.com/Vasissualiyp/actl-voice) (0.1 or newer, below 1).
+- [Orberad](https://github.com/Vasissualiyp/orberad) with plugin interface 1.12 or newer (below 2).
+- **Required:** the plugin [orberad-voice](https://github.com/Vasissualiyp/orberad-voice) (0.1 or newer, below 1).
 - For text: a speech-to-text server or provider, set up in `voice` (`[plugins.voice] stt_url` or
   `stt_provider`; its README says how). Without one you can still record; the audio is kept and
   transcribed once it is set up.
 - A page served over HTTPS or from `localhost`: browsers give the microphone to no other page. Over
   plain `http` the list, the notes and export work, and the record button says why it is off.
 - Optional, to hand notes to an assistant program: the plugin
-  [actl-command-bridge](https://github.com/Vasissualiyp/actl-command-bridge) (0.1 or newer, below 1) and a program that offers
+  [orberad-command-bridge](https://github.com/Vasissualiyp/orberad-command-bridge) (0.1 or newer, below 1) and a program that offers
   `notes.ingest` ([docs/bridge.md](docs/bridge.md)).
 
 ## Install
 
-1. [Install agentctl-core](https://github.com/Vasissualiyp/agentctl-core#install).
+1. [Install Orberad](https://github.com/Vasissualiyp/orberad#install).
 2. Add the plugin it needs, then this one:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-voice
-   actl plugin add https://github.com/Vasissualiyp/actl-voice-notes
+   orberad plugin add https://github.com/Vasissualiyp/orberad-voice
+   orberad plugin add https://github.com/Vasissualiyp/orberad-voice-notes
    ```
 
 3. Name your speech-to-text server in `config.toml`:
@@ -56,32 +56,32 @@ that you can read, edit, play back and export as Markdown. A plugin for
    stt_url = "http://127.0.0.1:8178/v1/audio/transcriptions"
    ```
 
-4. Restart the server: `actl web restart`.
+4. Restart the server: `orberad web restart`.
 5. See that it works: `g r` opens the Notes page. Record a few seconds; the note turns from
    "transcribing" to "ready".
 
 ### From a checkout
 
-Name the folder in the config file in place of `actl plugin add`, then restart the server:
+Name the folder in the config file in place of `orberad plugin add`, then restart the server:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-voice", "~/src/actl-voice-notes"]
+paths = ["~/src/orberad-voice", "~/src/orberad-voice-notes"]
 ```
 
-This plugin needs `actl-voice`: name its folder in `paths` too.
+This plugin needs `orberad-voice`: name its folder in `paths` too.
 
 ### Update, switch off, remove
 
 ```sh
-actl plugin update voice-notes      # for a plugin added from git
-actl plugin disable voice-notes     # `actl plugin enable voice-notes` turns it on again
-actl plugin remove voice-notes      # keeps your settings; --purge deletes its stored data too
-actl web restart                    # after any of these
+orberad plugin update voice-notes      # for a plugin added from git
+orberad plugin disable voice-notes     # `orberad plugin enable voice-notes` turns it on again
+orberad plugin remove voice-notes      # keeps your settings; --purge deletes its stored data too
+orberad web restart                    # after any of these
 ```
 
 A checkout named in `[plugins] paths` is updated with `git pull` and removed by taking it out of the
-file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+file. More: [plugins in Orberad](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -109,15 +109,15 @@ From the command line (not inside an agent; each takes `--json`, and works on th
 machine it runs on):
 
 ```sh
-actl voice-notes ls [--state S] [-n N]
-actl voice-notes show ID
-actl voice-notes export ID [-o FILE]
-actl voice-notes handoff ID [--now]
-actl voice-notes retranscribe ID --yes
-actl voice-notes skip-failed ID
-actl voice-notes delete ID --yes
-actl voice-notes gc [--older-than 30d] [--dry-run]     # remove the audio of done notes
-actl voice-notes usage
+orberad voice-notes ls [--state S] [-n N]
+orberad voice-notes show ID
+orberad voice-notes export ID [-o FILE]
+orberad voice-notes handoff ID [--now]
+orberad voice-notes retranscribe ID --yes
+orberad voice-notes skip-failed ID
+orberad voice-notes delete ID --yes
+orberad voice-notes gc [--older-than 30d] [--dry-run]     # remove the audio of done notes
+orberad voice-notes usage
 ```
 
 The pictures show made-up data; the words come from the stand-in speech server of the tests.
@@ -152,7 +152,7 @@ There are no speech settings here: the server, language and key are those of `vo
 ## Privacy and security
 
 - In the browser the plugin uses the microphone (only while recording), a screen wake lock (while
-  recording) and the IndexedDB database `actl.x.voice-notes` (the upload queue).
+  recording) and the IndexedDB database `orberad.x.voice-notes` (the upload queue).
 - Audio and text are stored only under `<state>/plugins/voice-notes/` (directories 0700, files
   0600). Logs, the audit log and the live events hold ids, sizes, counts and states, never words.
 - Audio goes to the speech-to-text server or provider that `voice` is set up with; the Notes page
@@ -162,7 +162,7 @@ There are no speech settings here: the server, language and key are those of `vo
   on another machine.** It happens when you press Hand over, or by itself only with
   `auto_handoff = true`.
 - Only the owner's devices may use the routes; deleting, retranscribing and handing over need a
-  press or a key. A viewer sees no notes. Agents have no route to notes, and `actl voice-notes`
+  press or a key. A viewer sees no notes. Agents have no route to notes, and `orberad voice-notes`
   refuses to run inside an agent.
 - Recordings that are not uploaded yet stay in that database of that browser.
 - A transcript is untrusted text: the page shows it as plain text. A program that receives it must
@@ -180,16 +180,16 @@ No services and no extension points are offered.
 
 ## Development
 
-Clone `actl-voice` (and, for the handoff tests, `actl-command-bridge`) beside this clone, or name
-them with `ACTL_VOICE` and `ACTL_BRIDGE`. Then, with agentctl-core installed with its `[dev]` extra
+Clone `orberad-voice` (and, for the handoff tests, `orberad-command-bridge`) beside this clone, or name
+them with `ORBERAD_VOICE` and `ORBERAD_BRIDGE`. Then, with Orberad installed with its `[dev]` extra
 in the active environment:
 
     python -m pytest                      # everything, browser tests included
     python -m pytest -m "not e2e"         # without a browser
     node --test tests/js/*.test.mjs       # the browser logic
 
-`ACTL_CORE=/path/to/agentctl-core scripts/check full` adds the linters; core's checkout must have
-`.venv` and `node_modules`. `actl plugin check .` checks the tree. The browser tests leave
+`ORBERAD_CORE=/path/to/orberad scripts/check full` adds the linters; core's checkout must have
+`.venv` and `node_modules`. `orberad plugin check .` checks the tree. The browser tests leave
 screenshots under `test-results/voice-notes/`.
 
 ## Licence
