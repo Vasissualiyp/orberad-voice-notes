@@ -1,0 +1,39 @@
+manifest = 1
+id = "voice-notes"
+name = "Voice notes"
+version = "0.1.0"
+description = "Record dictations and lectures in the browser; they are transcribed in the background into notes you can read, edit and export."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+voice = ">=0.1,<1"
+
+[optional]
+command-bridge = ">=0.1,<1"
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [
+  { name = "speech-to-text through the voice plugin", reason = "turns recorded segments into text; without it audio is kept and waits", optional = true },
+  { name = "an assistant program connected through command-bridge that offers notes.ingest", reason = "takes transcribed notes to organise them", optional = true },
+]
+
+[uses]
+network = [
+  "none directly: audio goes where the voice plugin sends speech (voice.stt), handoff through command-bridge",
+]
+files = [
+  "writes recordings, transcripts and note records under <state>/plugins/voice-notes/ (only you can read them)",
+  "reads free disk space of that directory",
+  "writes the file named by `actl voice-notes export -o FILE`",
+]
+programs = [
+  "none directly; the command-bridge plugin runs the assistant program when a note is handed over",
+]
+
+[entry]
+python = "actl_voice_notes:contributor"

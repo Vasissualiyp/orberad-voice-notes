@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# scripts/check [fast|lint|unit|js|e2e|full]: fast (default) is lint and unit tests.
+# ACTL_CORE names a checkout of agentctl-core with .venv and node_modules.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${ACTL_CORE:?set ACTL_CORE to a checkout of agentctl-core with .venv and node_modules}"
+PY=${PYTHON:-$ACTL_CORE/.venv/bin/python}
+export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+export TMPDIR=$work
+
+lint() {
+  "$PY" -m ruff format --no-cache --check .
+  "$PY" -m ruff check --no-cache .
+  "$PY" scripts/size_check.py
+  node "$ACTL_CORE/node_modules/eslint/bin/eslint.js" .
+  node "$ACTL_CORE/node_modules/prettier/bin/prettier.cjs" --check .
+}
+unit() { "$PY" -m pytest -q -p no:cacheprovider -m "not e2e"; }
+js() { node --test tests/js/*.test.mjs; }
+e2e() {
+  [[ -n "${PLAYWRIGHT_BROWSERS_PATH:-}" ]] || echo "warning: PLAYWRIGHT_BROWSERS_PATH is unset" >&2
+  "$PY" -m pytest -q -p no:cacheprovider -m e2e
+}
+
+case "${1:-fast}" in
+  fast) lint; unit ;;
+  lint) lint ;;
+  unit) unit ;;
+  js) js ;;
+  e2e) e2e ;;
+  full) lint; unit; js; e2e ;;
+  *) echo "usage: scripts/check [fast|lint|unit|js|e2e|full]" >&2; exit 2 ;;
+esac
+echo ok
